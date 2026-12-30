@@ -229,6 +229,9 @@ def main():
     print("대시보드를 만들었습니다:", path)
     if "--publish" in sys.argv:
         write_readme(out, now.strftime("%Y-%m-%d %H:%M"), notes + ["받지 못한 종목 " + x for x in failed])
+        # GitHub Pages 의 첫 화면. 대시보드와 같은 파일이다
+        with open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8") as f:
+            f.write(page)
         with open(state, "w", encoding="utf-8") as f:
             json.dump(seen, f, ensure_ascii=False)
         print("갱신함 " + ", ".join("%s %s" % (it["name"], it["dir"]) for it in out))
