@@ -23,6 +23,11 @@ h1 { font-size: 24px; margin: 0; } h2 { font-size: 17px; margin: 0; }
 .picks button { text-align: left; font: inherit; color: inherit; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; cursor: pointer; }
 .picks button[aria-pressed="true"] { border-color: var(--text); box-shadow: inset 0 0 0 1px var(--text); }
 .picks b { display: block; font-size: 20px; font-variant-numeric: tabular-nums; }
+.picks .two { display: block; margin-bottom: 2px; }
+.wins { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; margin-bottom: 12px; }
+.wins button { font: inherit; font-size: 14px; color: var(--text-2); background: none; border: 0; padding: 6px 14px; cursor: pointer; }
+.wins button[aria-pressed="true"] { background: var(--text); color: var(--surface); }
+.wins button:disabled { opacity: .4; cursor: default; }
 .mark.up { color: var(--up); } .mark.down { color: var(--down); }
 .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
 .legend { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 8px 0; font-size: 13px; color: var(--text-2); }
@@ -50,6 +55,7 @@ ul { padding-left: 18px; margin: 8px 0 0; }
   <div id="notices"></div>
   <div class="picks" id="picks" role="group" aria-label="종목"></div>
   <div class="card">
+    <div class="wins" id="wins" role="group" aria-label="일봉 수"></div>
     <h2 id="title"></h2>
     <div class="sub" id="desc"></div>
     <div class="legend">
@@ -67,6 +73,7 @@ ul { padding-left: 18px; margin: 8px 0 0; }
       <li>가운데 교차선이 우상향이면 상승, 우하향이면 하락 추세입니다.</li>
       <li>가운데 교차선은 다른 두 선이 만나는 점을 지나고, 기울기는 두 선의 평균입니다.</li>
       <li>두 선의 방향이 서로 다르면 더 가파른 쪽을 따라갑니다. 최고가 · 최저가가 새로 바뀌면 방향이 크게 달라질 수 있습니다.</li>
+      <li>기준은 110일봉입니다. 28일봉은 최근 흐름을 참고로 보는 것이며, 같은 방법으로 마지막 28개 봉만 써서 계산합니다. 방향이 더 자주 바뀝니다.</li>
       <li>오늘 봉은 넣지 않고 전 거래일까지만 계산합니다. 국내 종가는 15:30 정규장 종가이며, 저녁 8시까지 열리는 애프터마켓 가격은 쓰지 않습니다.</li>
       <li>S&amp;P 500 과 나스닥 100 은 미국 장 마감 값이고, 날짜는 미국 현지 날짜입니다.</li>
       <li>시세: 네이버 증권 일봉, 주식의 2026-09-14 이후 정규장 값은 야후 파이낸스. 지난 흐름을 정리한 것이며 앞으로의 방향을 예측하지 않습니다.</li>
@@ -77,7 +84,9 @@ ul { padding-left: 18px; margin: 8px 0 0; }
 const DATA = /*__DATA__*/null;
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-let cur = 0;
+let cur = 0, win = DATA.n;
+// 고른 일봉 수에 맞는 봉과 선. 짧은 기준은 마지막 봉들만 잘라 쓴다
+const view = () => { const d = DATA.items[cur]; return win === DATA.short && d.short ? { ...d, ...d.short, bars: d.bars.slice(-DATA.short) } : d; };
 // 지수는 소수 둘째 자리, 주가는 원 단위로 쓴다
 const fmt = (v, it) => { const d = /^\d/.test(it.code) ? 0 : 2; return v.toLocaleString("ko-KR", { minimumFractionDigits: d, maximumFractionDigits: d }); };
 const signed = (v, it) => (v > 0 ? "+" : "") + v.toLocaleString("ko-KR", { maximumFractionDigits: /^\d/.test(it.code) ? 0 : 2 });
@@ -87,7 +96,7 @@ const mark = d => d === "상승" ? '<span class="mark up">▲</span>' : d === "�
 const at = ([a, p, b, q], i) => p + (q - p) * (i - a) / (b - a);
 
 function draw() {
-  const it = DATA.items[cur], B = it.bars, n = B.length, box = $("chart");
+  const it = view(), B = it.bars, n = B.length, box = $("chart");
   const W = Math.max(320, box.clientWidth), H = W < 600 ? 340 : 460, L = 66, R = 82, T = 24, Bt = 42;
   const ends = [it.l3[1], it.l3[3]];
   let lo = Math.min(it.bars[it.lo][3], ...ends), hi = Math.max(it.bars[it.hi][2], ...ends);
@@ -131,20 +140,22 @@ function draw() {
 }
 
 function show() {
-  const it = DATA.items[cur], B = it.bars, n = B.length;
-  $("picks").innerHTML = DATA.items.map((d, i) => `<button data-i="${i}" aria-pressed="${i === cur}">${esc(d.name)}<b>${mark(d.dir)} ${d.dir}</b><span class="sub">${md(d.bars[d.bars.length - 1][0])} 종가 ${fmt(d.last, d)}</span></button>`).join("");
-  $("title").innerHTML = `${esc(it.name)} ${mark(it.dir)} ${it.dir} 추세`;
+  const it = view(), B = it.bars, n = B.length;
+  $("picks").innerHTML = DATA.items.map((d, i) => `<button data-i="${i}" aria-pressed="${i === cur}">${esc(d.name)}<b>${mark(d.dir)} ${d.dir}</b><span class="two">${DATA.short}일봉 ${d.short ? mark(d.short.dir) + " " + d.short.dir : "–"}</span><span class="sub">${md(d.bars[d.bars.length - 1][0])} 종가 ${fmt(d.last, d)}</span></button>`).join("");
+  $("wins").innerHTML = [DATA.n, DATA.short].map(w => `<button data-w="${w}" aria-pressed="${w === n}"${w === DATA.short && !it.short ? " disabled" : ""}>${w}일봉</button>`).join("");
+  $("title").innerHTML = `${esc(it.name)} ${n}일봉 ${mark(it.dir)} ${it.dir} 추세`;
   const h = B[it.hi], l = B[it.lo];
   $("desc").innerHTML = `가운데 교차선 ${mark(it.dir)} 하루 평균 ${signed(it.slope, it)} · 시가-종가 선 ${mark(it.dir1)} ${fmt(it.first, it)} (${md(B[0][0])}) → ${fmt(it.last, it)} (${md(B[n - 1][0])} 종가) · 고가-저가 선 ${mark(it.dir2)} 최고 ${fmt(h[2], it)} (${md(h[0])}), 최저 ${fmt(l[3], it)} (${md(l[0])})`;
   $("table").innerHTML = "<table><thead><tr><th>날짜</th><th>시가</th><th>고가</th><th>저가</th><th>종가</th><th>가운데 교차선</th><th>시가-종가 선</th><th>고가-저가 선</th></tr></thead><tbody>" +
     B.map((b, i) => `<tr><td>${b[0]}</td>` + [...b.slice(1), at(it.l3, i), at(it.l1, i), at(it.l2, i)].map(v => `<td>${fmt(v, it)}</td>`).join("") + "</tr>").reverse().join("") + "</tbody></table>";
   draw();
 }
-$("meta").textContent = `전 거래일 종가까지 일봉 ${DATA.n}개 · ${DATA.made} 에 만듦`;
+$("meta").textContent = `${DATA.asof ? DATA.asof : "전 거래일"} 종가까지 일봉 ${DATA.n}개 기준, ${DATA.short}개 기준도 함께 표시 · ${DATA.made} 에 만듦`;
 $("notices").innerHTML = [
   ...DATA.notes,
   ...DATA.failed.map(f => "받지 못한 종목 — " + f)].filter(Boolean).map(t => `<div class="notice">${esc(t)}</div>`).join("");
 $("picks").onclick = e => { const b = e.target.closest("button"); if (b) { cur = +b.dataset.i; show(); } };
+$("wins").onclick = e => { const b = e.target.closest("button"); if (b) { win = +b.dataset.w; show(); } };
 addEventListener("resize", draw);
 show();
 </script>

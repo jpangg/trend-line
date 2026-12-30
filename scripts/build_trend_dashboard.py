@@ -10,10 +10,13 @@
 #     - 2번 고가-저가 선: 기간 최고가와 최저가를 직접 잇는 선
 #     - 3번 가운데 교차선: 1번과 2번이 만나는 점을 지나고, 기울기가 두 선의 평균인 선.
 #       이 선이 우상향이면 상승, 우하향이면 하락 추세다.
+#     기준은 110일봉이고, 마지막 28개 봉으로 계산한 결과를 참고로 함께 보여 준다.
 #  3. HTML 한 파일에 넣는다. 만든 뒤에는 인터넷 없이 열린다.
 #
 # 쓰는 법
 #  python3 scripts/build_trend_dashboard.py
+#  python3 scripts/build_trend_dashboard.py --asof 2026-06-30  지난 날짜의 종가를 마지막 봉으로 계산한다.
+#      dashboards/추세선_2026-06-30.html 을 따로 만들고, 매일 갱신되는 화면과 GitHub 은 건드리지 않는다
 #  python3 scripts/build_trend_dashboard.py --publish  자동 실행용 (trend-sync/run.sh 가 부른다).
 #      새로 끝난 거래일이 없으면 아무것도 고치지 않고 끝낸다. 있으면 GitHub 에서 보이는 README.md 와 charts/ 그림도 만든다
 import csv, html, json, os, re, subprocess, sys, datetime as dt, zoneinfo
@@ -21,6 +24,7 @@ from urllib.parse import quote
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 BARS = 110  # 일봉 개수. 기준을 바꾸려면 이 숫자만 고친다
+SHORT = 28  # 함께 보여 주는 짧은 기준. 같은 방법으로 마지막 28개 봉만 써서 계산한다
 URL = "https://fchart.stock.naver.com/sise.nhn?symbol=%s&timeframe=day&count=%d&requestType=0"
 
 
@@ -58,14 +62,17 @@ def close_1530(code, day):
     return float(rows[-1]["currentPrice"]) if rows else None
 
 
-def fetch_us(code):
+def fetch_us(code, asof=None):
     # 미국 지수. 네이버 증권 해외 지수 일봉에서 장이 끝난 날만 쓴다
     now = dt.datetime.now(NY)
-    start = (now - dt.timedelta(days=BARS * 2)).strftime("%Y%m%d")
+    base = dt.datetime.strptime(asof, "%Y-%m-%d") if asof else now
+    start = (base - dt.timedelta(days=BARS * 2)).strftime("%Y%m%d")
     rows = json.loads(get("https://api.stock.naver.com/chart/foreign/index/%s/day?startDateTime=%s0000&endDateTime=%s2359" % (
         quote(code), start, now.strftime("%Y%m%d"))))
     # 뉴욕 시각 17시 전이면 오늘 봉은 아직 끝나지 않은 것으로 본다 (장 마감은 16시)
     last = now.strftime("%Y%m%d") if now.hour >= 17 else (now - dt.timedelta(days=1)).strftime("%Y%m%d")
+    if asof:
+        last = min(last, asof.replace("-", ""))
     bars = [["%s-%s-%s" % (r["localDate"][:4], r["localDate"][4:6], r["localDate"][6:8])] +
             [float(r[k]) for k in ("openPrice", "highPrice", "lowPrice", "closePrice")] for r in rows if r["localDate"] <= last]
     if len(bars) < BARS:
@@ -73,11 +80,14 @@ def fetch_us(code):
     return bars[-BARS:], []
 
 
-def fetch(code, today):
+def fetch(code, today, asof=None):
     if code.startswith("."):
-        return fetch_us(code)
+        return fetch_us(code, asof)
     # ([날짜, 시가, 고가, 저가, 종가] 목록, 알릴 내용 목록) 을 돌려준다. today 이후 봉은 뺀다
-    text = get(URL % (quote(code), BARS + 1)).decode("euc-kr", "replace")
+    # 지난 날짜로 계산할 때는 그날부터 오늘까지의 봉도 함께 받아야 하므로 지난 날수만큼 더 받는다
+    past = (dt.date.fromisoformat(today) - dt.date.fromisoformat(asof)).days if asof else 0
+    count = BARS + 1 + past
+    text = get(URL % (quote(code), count)).decode("euc-kr", "replace")
     bars, notes = [], []
     for item in re.findall(r'<item data="([^"]+)"', text):
         d, o, h, l, c = item.split("|")[:5]
@@ -85,10 +95,10 @@ def fetch(code, today):
         if not o:  # 거래정지일은 시가 · 고가 · 저가가 0 으로 온다. 종가로 채운다
             o = h = l = c
         bars.append(["%s-%s-%s" % (d[:4], d[4:6], d[6:8]), o, h, l, c])
-    bars = [b for b in bars if b[0] < today][-BARS:]
+    bars = [b for b in bars if b[0] < today and (not asof or b[0] <= asof)][-BARS:]
     if len(bars) < BARS:
         raise RuntimeError("일봉이 %d개뿐이라 %d개 기준으로 계산할 수 없음 (코드 확인 또는 새로 상장한 종목)" % (len(bars), BARS))
-    if code[0].isdigit():  # 지수는 애프터마켓이 없어 그대로 쓴다
+    if code[0].isdigit() and bars[-1][0] >= AFTER_MARKET:  # 지수는 애프터마켓이 없어 그대로 쓴다
         reg = regular_bars(code)
         missing = []
         for b in bars:
@@ -168,15 +178,17 @@ def write_readme(items, made, notes):
     # GitHub 첫 화면. 링크만 열어도 결과가 보이게 표와 그림을 넣는다
     os.makedirs(os.path.join(ROOT, "charts"), exist_ok=True)
     mark = {"상승": "▲ 상승", "하락": "▼ 하락", "보합": "– 보합"}
-    out = ["# 3선 추세선", "", "**[대시보드 화면 열기](https://jpangg.github.io/trend-line/)**", "", "전 거래일 종가까지 일봉 %d개 · **%s 에 갱신**" % (BARS, made), "",
-           "| 종목 | 추세 | 기준일 | 종가 | 교차선 하루 평균 | 시가-종가 선 | 고가-저가 선 |", "|---|---|---|---:|---:|---|---|"]
+    out = ["# 3선 추세선", "", "**[대시보드 화면 열기](https://jpangg.github.io/trend-line/)**", "", "전 거래일 종가까지 일봉 %d개 기준, 참고로 %d개 기준도 표시 · **%s 에 갱신**" % (BARS, SHORT, made), "",
+           "| 종목 | %d일봉 추세 | %d일봉 추세 | 기준일 | 종가 | 교차선 하루 평균 (%d일봉) | 교차선 하루 평균 (%d일봉) |" % (BARS, SHORT, BARS, SHORT), "|---|---|---|---|---:|---:|---:|"]
     for it in items:
         stock = it["code"][0].isdigit()
-        out.append("| %s | **%s** | %s | %s | %s | %s | %s |" % (it["name"], mark[it["dir"]], it["bars"][-1][0], format(it["last"], ",.0f" if stock else ",.2f"),
-                   format(it["slope"], "+,.0f" if stock else "+,.2f"), mark[it["dir1"]], mark[it["dir2"]]))
+        day = lambda t: format(t["slope"], "+,.0f" if stock else "+,.2f") if t else "-"
+        s = it["short"]
+        out.append("| %s | **%s** | %s | %s | %s | %s | %s |" % (it["name"], mark[it["dir"]], mark[s["dir"]] if s else "-", it["bars"][-1][0],
+                   format(it["last"], ",.0f" if stock else ",.2f"), day(it), day(s)))
     if notes:
         out += [""] + ["- 알림: " + x for x in notes]
-    out += ["", "분홍색 가운데 교차선이 우상향이면 상승, 우하향이면 하락입니다. 갈색은 첫 봉 시가 → 마지막 봉 종가, 진한 갈색은 최고가와 최저가를 이은 선입니다. 국내 종가는 15:30 정규장, 미국 지수는 현지 날짜와 현지 장 마감 기준입니다.", ""]
+    out += ["", "분홍색 가운데 교차선이 우상향이면 상승, 우하향이면 하락입니다. 갈색은 첫 봉 시가 → 마지막 봉 종가, 진한 갈색은 최고가와 최저가를 이은 선입니다. 국내 종가는 15:30 정규장, 미국 지수는 현지 날짜와 현지 장 마감 기준입니다. 아래 그림은 %d일봉이고, %d일봉 그림은 대시보드 화면에서 볼 수 있습니다." % (BARS, SHORT), ""]
     for it in items:
         write_svg(os.path.join(ROOT, "charts", it["code"].strip(".") + ".svg"), it)
         out += ["![%s](charts/%s.svg)" % (it["name"], it["code"].strip(".")), ""]
@@ -189,19 +201,33 @@ def main():
     with open(os.path.join(ROOT, "data", "stock", "종목.csv"), newline="", encoding="utf-8-sig") as f:
         items = [r for r in csv.DictReader(f) if (r.get("코드") or "").strip()]
     now = dt.datetime.now(KST)
+    asof = None
+    if "--asof" in sys.argv:
+        try:
+            asof = dt.date.fromisoformat(sys.argv[sys.argv.index("--asof") + 1]).isoformat()
+        except (IndexError, ValueError):
+            sys.exit("날짜를 2026-06-30 모양으로 적어 주세요.")
+        if asof >= now.strftime("%Y-%m-%d") or "--publish" in sys.argv:
+            sys.exit("--asof 에는 지난 날짜만 쓸 수 있고, --publish 와 함께 쓸 수 없습니다.")
     out, failed, notes = [], [], []
     for r in items:
         code, name = r["코드"].strip(), (r.get("이름") or r["코드"]).strip()
         try:
-            bars, ns = fetch(code, now.strftime("%Y-%m-%d"))
+            bars, ns = fetch(code, now.strftime("%Y-%m-%d"), asof)
             t = three_lines(bars)
         except (RuntimeError, ValueError, KeyError, IndexError, TypeError) as e:
             failed.append("%s(%s): %s" % (name, code, e))
             continue
+        try:
+            short = three_lines(bars[-SHORT:])
+        except RuntimeError as e:  # 28일봉만 계산할 수 없으면 110일봉은 그대로 보여 준다
+            short = None
+            ns = ns + ["%d일봉은 %s" % (SHORT, e)]
         notes += ["%s: %s" % (name, x) for x in ns]
-        out.append({"code": code, "name": name, "bars": bars, **t})
+        out.append({"code": code, "name": name, "bars": bars, "short": short, **t})
         print("  %s: %s (%s 종가 %s · 교차선 하루 평균 %+.10g · 시가-종가 %s · 고가-저가 %s)" % (
-            name, t["dir"], bars[-1][0], format(t["last"], ",.10g"), round(t["slope"], 2), t["dir1"], t["dir2"]))
+            name, t["dir"], bars[-1][0], format(t["last"], ",.10g"), round(t["slope"], 2), t["dir1"], t["dir2"]) +
+            (" | %d일봉 %s %+.10g" % (SHORT, short["dir"], round(short["slope"], 2)) if short else ""))
     for x in notes:
         print("  알림 —", x)
     for x in failed:
@@ -211,6 +237,7 @@ def main():
     state = os.path.join(ROOT, "state.json")
     # 종목마다 마지막 거래일. 지난번과 같으면 새로 끝난 거래일이 없는 것 (주말 · 휴장일 다음 날)
     seen = {it["code"]: it["bars"][-1][0] for it in out}
+    seen["일봉 수"] = [BARS, SHORT]  # 기준을 바꾸면 새 거래일이 없어도 다시 만든다
     if "--publish" in sys.argv:
         old = {}
         if os.path.exists(state):
@@ -219,11 +246,11 @@ def main():
         if old == seen and not failed:
             print("새로 끝난 거래일이 없어 그대로 둡니다.")
             return
-    data = {"made": now.strftime("%Y-%m-%d %H:%M"), "n": BARS, "items": out, "failed": failed, "notes": notes}
+    data = {"made": now.strftime("%Y-%m-%d %H:%M"), "n": BARS, "short": SHORT, "asof": asof, "items": out, "failed": failed, "notes": notes}
     with open(os.path.join(ROOT, "scripts", "trend_dashboard_template.html"), encoding="utf-8") as f:
         tpl = f.read()
     page = tpl.replace("/*__DATA__*/null", json.dumps(data, ensure_ascii=False).replace("<", "\\u003c"))
-    path = os.path.join(ROOT, "dashboards", "추세선.html")
+    path = os.path.join(ROOT, "dashboards", "추세선_%s.html" % asof if asof else "추세선.html")
     with open(path, "w", encoding="utf-8") as f:
         f.write(page)
     print("대시보드를 만들었습니다:", path)
@@ -234,7 +261,7 @@ def main():
             f.write(page)
         with open(state, "w", encoding="utf-8") as f:
             json.dump(seen, f, ensure_ascii=False)
-        print("갱신함 " + ", ".join("%s %s" % (it["name"], it["dir"]) for it in out))
+        print("갱신함 " + ", ".join("%s %s" % (it["name"], it["dir"]) + (" (%d일봉 %s)" % (SHORT, it["short"]["dir"]) if it["short"] else "") for it in out))
     if failed:
         sys.exit(1)
 
