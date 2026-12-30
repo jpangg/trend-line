@@ -168,7 +168,7 @@ def write_readme(items, made, notes):
     # GitHub 첫 화면. 링크만 열어도 결과가 보이게 표와 그림을 넣는다
     os.makedirs(os.path.join(ROOT, "charts"), exist_ok=True)
     mark = {"상승": "▲ 상승", "하락": "▼ 하락", "보합": "– 보합"}
-    out = ["# 3선 추세선", "", "전 거래일 종가까지 일봉 %d개 · **%s 에 갱신**" % (BARS, made), "",
+    out = ["# 3선 추세선", "", "**[대시보드 화면 열기](https://jpangg.github.io/trend-line/)**", "", "전 거래일 종가까지 일봉 %d개 · **%s 에 갱신**" % (BARS, made), "",
            "| 종목 | 추세 | 기준일 | 종가 | 교차선 하루 평균 | 시가-종가 선 | 고가-저가 선 |", "|---|---|---|---:|---:|---|---|"]
     for it in items:
         stock = it["code"][0].isdigit()
