@@ -67,7 +67,8 @@ ul { padding-left: 18px; margin: 8px 0 0; }
       <li>가운데 교차선이 우상향이면 상승, 우하향이면 하락 추세입니다.</li>
       <li>가운데 교차선은 다른 두 선이 만나는 점을 지나고, 기울기는 두 선의 평균입니다.</li>
       <li>두 선의 방향이 서로 다르면 더 가파른 쪽을 따라갑니다. 최고가 · 최저가가 새로 바뀌면 방향이 크게 달라질 수 있습니다.</li>
-      <li>오늘 봉은 넣지 않고 전 거래일까지만 계산합니다. 종가는 15:30 정규장 종가이며, 저녁 8시까지 열리는 애프터마켓 가격은 쓰지 않습니다.</li>
+      <li>오늘 봉은 넣지 않고 전 거래일까지만 계산합니다. 국내 종가는 15:30 정규장 종가이며, 저녁 8시까지 열리는 애프터마켓 가격은 쓰지 않습니다.</li>
+      <li>S&amp;P 500 과 나스닥 100 은 미국 장 마감 값이고, 날짜는 미국 현지 날짜입니다.</li>
       <li>시세: 네이버 증권 일봉, 주식의 2026-09-14 이후 정규장 값은 야후 파이낸스. 지난 흐름을 정리한 것이며 앞으로의 방향을 예측하지 않습니다.</li>
     </ul>
   </details>
@@ -134,13 +135,12 @@ function show() {
   $("picks").innerHTML = DATA.items.map((d, i) => `<button data-i="${i}" aria-pressed="${i === cur}">${esc(d.name)}<b>${mark(d.dir)} ${d.dir}</b><span class="sub">${md(d.bars[d.bars.length - 1][0])} 종가 ${fmt(d.last, d)}</span></button>`).join("");
   $("title").innerHTML = `${esc(it.name)} ${mark(it.dir)} ${it.dir} 추세`;
   const h = B[it.hi], l = B[it.lo];
-  $("desc").innerHTML = `가운데 교차선 ${mark(it.dir)} 하루 평균 ${signed(it.slope, it)} · 시가-종가 선 ${mark(it.dir1)} ${fmt(it.first, it)} (${md(B[0][0])}) → ${fmt(it.last, it)} (${md(B[n - 1][0])} 15:30 종가) · 고가-저가 선 ${mark(it.dir2)} 최고 ${fmt(h[2], it)} (${md(h[0])}), 최저 ${fmt(l[3], it)} (${md(l[0])})`;
+  $("desc").innerHTML = `가운데 교차선 ${mark(it.dir)} 하루 평균 ${signed(it.slope, it)} · 시가-종가 선 ${mark(it.dir1)} ${fmt(it.first, it)} (${md(B[0][0])}) → ${fmt(it.last, it)} (${md(B[n - 1][0])} 종가) · 고가-저가 선 ${mark(it.dir2)} 최고 ${fmt(h[2], it)} (${md(h[0])}), 최저 ${fmt(l[3], it)} (${md(l[0])})`;
   $("table").innerHTML = "<table><thead><tr><th>날짜</th><th>시가</th><th>고가</th><th>저가</th><th>종가</th><th>가운데 교차선</th><th>시가-종가 선</th><th>고가-저가 선</th></tr></thead><tbody>" +
     B.map((b, i) => `<tr><td>${b[0]}</td>` + [...b.slice(1), at(it.l3, i), at(it.l1, i), at(it.l2, i)].map(v => `<td>${fmt(v, it)}</td>`).join("") + "</tr>").reverse().join("") + "</tbody></table>";
   draw();
 }
-const lastDay = DATA.items.map(d => d.bars[d.bars.length - 1][0]).sort().pop();
-$("meta").textContent = `전 거래일(${lastDay}) 15:30 종가까지 일봉 ${DATA.n}개 · ${DATA.made} 에 만듦`;
+$("meta").textContent = `전 거래일 종가까지 일봉 ${DATA.n}개 · ${DATA.made} 에 만듦`;
 $("notices").innerHTML = [
   ...DATA.notes,
   ...DATA.failed.map(f => "받지 못한 종목 — " + f)].filter(Boolean).map(t => `<div class="notice">${esc(t)}</div>`).join("");
