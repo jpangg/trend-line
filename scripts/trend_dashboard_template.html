@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3선 추세선</title>
+<style>
+/* 색은 여기서만 정한다. 국내 관례대로 상승은 빨강, 하락은 파랑 */
+:root { color-scheme: light;
+  --bg: #f6f6f4; --surface: #ffffff; --border: #e4e4e0; --text: #191919; --text-2: #666666; --grid: #ececea;
+  --up: #d03b3b; --down: #2a78d6; --l1: #a04a00; --l2: #6e0f0f; --l3: #e600d6; --notice-bg: #fff6e0; --notice-border: #f2c25c; }
+@media (prefers-color-scheme: dark) { :root { color-scheme: dark;
+  --bg: #111111; --surface: #191919; --border: #2c2c2c; --text: #efefef; --text-2: #9c9c9c; --grid: #2a2a2a;
+  --up: #e66767; --down: #3987e5; --l1: #e0913f; --l2: #d8b4a0; --l3: #ff5cf0; --notice-bg: #2b2414; --notice-border: #8a6a1f; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text);
+  font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", sans-serif; }
+.wrap { max-width: 1100px; margin: 0 auto; padding: 24px 16px 48px; }
+h1 { font-size: 24px; margin: 0; } h2 { font-size: 17px; margin: 0; }
+.sub { color: var(--text-2); font-size: 13px; }
+.notice { background: var(--notice-bg); border: 1px solid var(--notice-border); border-radius: 8px; padding: 10px 14px; margin-top: 12px; font-size: 14px; }
+.picks { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; margin: 16px 0; }
+.picks button { text-align: left; font: inherit; color: inherit; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; cursor: pointer; }
+.picks button[aria-pressed="true"] { border-color: var(--text); box-shadow: inset 0 0 0 1px var(--text); }
+.picks b { display: block; font-size: 20px; font-variant-numeric: tabular-nums; }
+.mark.up { color: var(--up); } .mark.down { color: var(--down); }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 8px 0; font-size: 13px; color: var(--text-2); }
+.legend svg { vertical-align: middle; margin-right: 6px; }
+#chart { position: relative; } #chart svg { display: block; width: 100%; }
+#chart text { fill: var(--text-2); font-size: 12px; font-variant-numeric: tabular-nums; }
+#chart text.name { fill: var(--text); font-weight: 600; }
+.halo { paint-order: stroke; stroke: var(--surface); stroke-width: 4px; }
+.l1 { stroke: var(--l1); stroke-width: 2; } .l2 { stroke: var(--l2); stroke-width: 2; } .l3 { stroke: var(--l3); stroke-width: 3; }
+.tip { position: absolute; top: 4px; pointer-events: none; display: none; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 8px; padding: 8px 10px; font-size: 12px; box-shadow: 0 2px 10px rgba(0,0,0,.15); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tablewrap { overflow: auto; max-height: 420px; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; font-variant-numeric: tabular-nums; }
+th, td { border-bottom: 1px solid var(--border); padding: 6px 8px; text-align: right; white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+th { color: var(--text-2); font-weight: 500; position: sticky; top: 0; background: var(--surface); }
+details { margin-top: 12px; font-size: 13px; } summary { cursor: pointer; color: var(--text-2); }
+ul { padding-left: 18px; margin: 8px 0 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>3선 추세선</h1>
+  <div class="sub" id="meta"></div>
+  <div id="notices"></div>
+  <div class="picks" id="picks" role="group" aria-label="종목"></div>
+  <div class="card">
+    <h2 id="title"></h2>
+    <div class="sub" id="desc"></div>
+    <div class="legend">
+      <span><svg width="26" height="8"><line class="l3" x1="0" x2="26" y1="4" y2="4"/></svg><b>가운데 교차선 (추세 판별)</b></span>
+      <span><svg width="26" height="8"><line class="l1" x1="0" x2="26" y1="4" y2="4"/></svg>첫 봉 시가 → 마지막 봉 종가</span>
+      <span><svg width="26" height="8"><line class="l2" x1="0" x2="26" y1="4" y2="4"/></svg>최고가 ↔ 최저가</span>
+      <span><svg width="10" height="12"><rect width="10" height="12" rx="1" fill="var(--up)"/></svg>오른 날</span>
+      <span><svg width="10" height="12"><rect width="10" height="12" rx="1" fill="var(--down)"/></svg>내린 날</span>
+    </div>
+    <div id="chart"></div>
+    <details><summary>날짜별 숫자 보기</summary><div class="tablewrap" id="table"></div></details>
+  </div>
+  <details open><summary>읽는 법</summary>
+    <ul>
+      <li>가운데 교차선이 우상향이면 상승, 우하향이면 하락 추세입니다.</li>
+      <li>가운데 교차선은 다른 두 선이 만나는 점을 지나고, 기울기는 두 선의 평균입니다.</li>
+      <li>두 선의 방향이 서로 다르면 더 가파른 쪽을 따라갑니다. 최고가 · 최저가가 새로 바뀌면 방향이 크게 달라질 수 있습니다.</li>
+      <li>오늘 봉은 넣지 않고 전 거래일까지만 계산합니다. 종가는 15:30 정규장 종가이며, 저녁 8시까지 열리는 애프터마켓 가격은 쓰지 않습니다.</li>
+      <li>시세: 네이버 증권 일봉, 주식의 2026-09-14 이후 정규장 값은 야후 파이낸스. 지난 흐름을 정리한 것이며 앞으로의 방향을 예측하지 않습니다.</li>
+    </ul>
+  </details>
+</div>
+<script>
+const DATA = /*__DATA__*/null;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+let cur = 0;
+// 지수는 소수 둘째 자리, 주가는 원 단위로 쓴다
+const fmt = (v, it) => { const d = /^\d/.test(it.code) ? 0 : 2; return v.toLocaleString("ko-KR", { minimumFractionDigits: d, maximumFractionDigits: d }); };
+const signed = (v, it) => (v > 0 ? "+" : "") + v.toLocaleString("ko-KR", { maximumFractionDigits: /^\d/.test(it.code) ? 0 : 2 });
+const md = d => +d.slice(5, 7) + "/" + +d.slice(8, 10);
+const mark = d => d === "상승" ? '<span class="mark up">▲</span>' : d === "하락" ? '<span class="mark down">▼</span>' : "–";
+// 선을 앞뒤로 늘렸을 때 i 번째 봉에서의 값
+const at = ([a, p, b, q], i) => p + (q - p) * (i - a) / (b - a);
+
+function draw() {
+  const it = DATA.items[cur], B = it.bars, n = B.length, box = $("chart");
+  const W = Math.max(320, box.clientWidth), H = W < 600 ? 340 : 460, L = 66, R = 82, T = 24, Bt = 42;
+  const ends = [it.l3[1], it.l3[3]];
+  let lo = Math.min(it.bars[it.lo][3], ...ends), hi = Math.max(it.bars[it.hi][2], ...ends);
+  const pad = (hi - lo) * 0.04 || 1; lo -= pad; hi += pad;
+  const step = (W - L - R) / n, x = i => L + step * (i + .5), y = v => T + (hi - v) / (hi - lo) * (H - T - Bt);
+  let s = "";
+  // 가격 눈금: 1 · 2 · 5 단위로 끊는다
+  const raw = (hi - lo) / 5, p = 10 ** Math.floor(Math.log10(raw)), g = [1, 2, 5, 10].find(k => k * p >= raw) * p;
+  for (let v = Math.ceil(lo / g) * g; v < hi; v += g)
+    s += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${v.toLocaleString("ko-KR")}</text>`;
+  // 달이 바뀌는 자리에 월을 쓴다
+  let lastX = -99;
+  B.forEach((b, i) => { if (i && b[0].slice(0, 7) !== B[i - 1][0].slice(0, 7) && x(i) - lastX > 40) { lastX = x(i); s += `<text x="${x(i)}" y="${H - 8}" text-anchor="middle">${+b[0].slice(5, 7)}월</text>`; } });
+  const bw = Math.max(1.5, step - 2);
+  B.forEach(([, o, h, l, c], i) => {
+    const col = c >= o ? "var(--up)" : "var(--down)";
+    s += `<line x1="${x(i)}" x2="${x(i)}" y1="${y(h)}" y2="${y(l)}" stroke="${col}"/><rect x="${x(i) - bw / 2}" y="${y(Math.max(o, c))}" width="${bw}" height="${Math.max(1, Math.abs(y(o) - y(c)))}" fill="${col}"/>`;
+  });
+  ["l1", "l2", "l3"].forEach(k => { const [a, p, b, q] = it[k]; s += `<line class="${k}" x1="${x(a)}" y1="${y(p)}" x2="${x(b)}" y2="${y(q)}" stroke-linecap="round"/>`; });
+  if (it.cross) s += `<circle cx="${x(it.cross[0])}" cy="${y(it.cross[1])}" r="5" fill="var(--surface)" stroke="var(--l3)" stroke-width="2.5"/>`;
+  // 최고가 · 최저가 자리
+  [[it.hi, 2, "최고", -8], [it.lo, 3, "최저", 18]].forEach(([i, k, t, dy]) => {
+    const a = x(i) < L + 60 ? "start" : x(i) > W - R - 70 ? "end" : "middle";
+    s += `<circle cx="${x(i)}" cy="${y(B[i][k])}" r="4" fill="var(--text)" stroke="var(--surface)" stroke-width="2"/><text class="name halo" x="${x(i)}" y="${y(B[i][k]) + dy}" text-anchor="${a}">${t} ${fmt(B[i][k], it)} (${md(B[i][0])})</text>`;
+  });
+  // 끝 값: 시가-종가 선은 오른쪽 여백에, 가운데 교차선은 선 끝 바로 옆에 쓴다
+  s += `<text class="name" x="${W - R + 6}" y="${y(it.last) - 2}">종가</text><text x="${W - R + 6}" y="${y(it.last) + 13}">${fmt(it.last, it)}</text>`;
+  const cy = y(it.l3[3]) + (Math.abs(y(it.l3[3]) - y(it.last)) < 34 ? (it.l3[3] < it.last ? 26 : -26) : 0);
+  s += `<text class="name halo" x="${x(it.l3[2]) + 8}" y="${cy - 2}">교차선</text><text class="halo" x="${x(it.l3[2]) + 8}" y="${cy + 13}">${fmt(it.l3[3], it)}</text>`;
+  s += `<line id="cross" y1="${T}" y2="${H - Bt}" stroke="var(--text-2)" visibility="hidden"/>`;
+  box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="${esc(it.name)} 일봉 ${n}개와 추세선 3개, 방향 ${it.dir}">${s}</svg><div class="tip"></div>`;
+  const svg = box.firstChild, tip = box.lastChild, cross = $("cross");
+  svg.onpointermove = e => {
+    const px = (e.clientX - svg.getBoundingClientRect().left), i = Math.max(0, Math.min(n - 1, Math.floor((px - L) / step))), b = B[i];
+    cross.setAttribute("x1", x(i)); cross.setAttribute("x2", x(i)); cross.setAttribute("visibility", "visible");
+    tip.innerHTML = `<b>${b[0]}</b><br>시가 ${fmt(b[1], it)} · 고가 ${fmt(b[2], it)}<br>저가 ${fmt(b[3], it)} · 종가 ${fmt(b[4], it)}<br>가운데 교차선 ${fmt(at(it.l3, i), it)}<br>시가-종가 선 ${fmt(at(it.l1, i), it)}<br>고가-저가 선 ${fmt(at(it.l2, i), it)}`;
+    tip.style.display = "block";
+    tip.style.left = Math.max(0, x(i) > W / 2 ? x(i) - tip.offsetWidth - 12 : x(i) + 12) + "px";
+  };
+  svg.onpointerleave = () => { tip.style.display = "none"; cross.setAttribute("visibility", "hidden"); };
+}
+
+function show() {
+  const it = DATA.items[cur], B = it.bars, n = B.length;
+  $("picks").innerHTML = DATA.items.map((d, i) => `<button data-i="${i}" aria-pressed="${i === cur}">${esc(d.name)}<b>${mark(d.dir)} ${d.dir}</b><span class="sub">${md(d.bars[d.bars.length - 1][0])} 종가 ${fmt(d.last, d)}</span></button>`).join("");
+  $("title").innerHTML = `${esc(it.name)} ${mark(it.dir)} ${it.dir} 추세`;
+  const h = B[it.hi], l = B[it.lo];
+  $("desc").innerHTML = `가운데 교차선 ${mark(it.dir)} 하루 평균 ${signed(it.slope, it)} · 시가-종가 선 ${mark(it.dir1)} ${fmt(it.first, it)} (${md(B[0][0])}) → ${fmt(it.last, it)} (${md(B[n - 1][0])} 15:30 종가) · 고가-저가 선 ${mark(it.dir2)} 최고 ${fmt(h[2], it)} (${md(h[0])}), 최저 ${fmt(l[3], it)} (${md(l[0])})`;
+  $("table").innerHTML = "<table><thead><tr><th>날짜</th><th>시가</th><th>고가</th><th>저가</th><th>종가</th><th>가운데 교차선</th><th>시가-종가 선</th><th>고가-저가 선</th></tr></thead><tbody>" +
+    B.map((b, i) => `<tr><td>${b[0]}</td>` + [...b.slice(1), at(it.l3, i), at(it.l1, i), at(it.l2, i)].map(v => `<td>${fmt(v, it)}</td>`).join("") + "</tr>").reverse().join("") + "</tbody></table>";
+  draw();
+}
+const lastDay = DATA.items.map(d => d.bars[d.bars.length - 1][0]).sort().pop();
+$("meta").textContent = `전 거래일(${lastDay}) 15:30 종가까지 일봉 ${DATA.n}개 · ${DATA.made} 에 만듦`;
+$("notices").innerHTML = [
+  ...DATA.notes,
+  ...DATA.failed.map(f => "받지 못한 종목 — " + f)].filter(Boolean).map(t => `<div class="notice">${esc(t)}</div>`).join("");
+$("picks").onclick = e => { const b = e.target.closest("button"); if (b) { cur = +b.dataset.i; show(); } };
+addEventListener("resize", draw);
+show();
+</script>
+</body>
+</html>
