@@ -2,126 +2,126 @@
 <rect width="100%" height="100%" fill="#fff"/>
 <text x="16" y="24" font-size="17" font-weight="700" fill="#191919">S&amp;P 500 ▼ 하락</text>
 <line x1="80" x2="810" y1="380.0" y2="380.0" stroke="#ececea"/><text x="74" y="384.0" text-anchor="end" fill="#666">6,882.66</text>
-<line x1="80" x2="810" y1="295.0" y2="295.0" stroke="#ececea"/><text x="74" y="299.0" text-anchor="end" fill="#666">7,162.86</text>
-<line x1="80" x2="810" y1="210.0" y2="210.0" stroke="#ececea"/><text x="74" y="214.0" text-anchor="end" fill="#666">7,443.07</text>
-<line x1="80" x2="810" y1="125.0" y2="125.0" stroke="#ececea"/><text x="74" y="129.0" text-anchor="end" fill="#666">7,723.27</text>
-<line x1="80" x2="810" y1="40.0" y2="40.0" stroke="#ececea"/><text x="74" y="44.0" text-anchor="end" fill="#666">8,003.48</text>
-<path d="M83.3 198.6V228.3" stroke="#2a78d6"/><rect x="81.0" y="203.6" width="4.6" height="15.5" fill="#2a78d6"/>
-<path d="M90.0 207.3V228.2" stroke="#d03b3b"/><rect x="87.6" y="214.3" width="4.6" height="10.1" fill="#d03b3b"/>
-<path d="M96.6 207.6V249.2" stroke="#2a78d6"/><rect x="94.3" y="217.6" width="4.6" height="30.9" fill="#2a78d6"/>
-<path d="M103.2 208.3V231.9" stroke="#d03b3b"/><rect x="100.9" y="211.6" width="4.6" height="14.3" fill="#d03b3b"/>
-<path d="M109.9 189.1V223.1" stroke="#d03b3b"/><rect x="107.5" y="195.8" width="4.6" height="8.4" fill="#d03b3b"/>
-<path d="M116.5 159.3V191.3" stroke="#d03b3b"/><rect x="114.2" y="162.2" width="4.6" height="29.0" fill="#d03b3b"/>
-<text x="116.5" y="408" text-anchor="middle" fill="#666">8월</text>
-<path d="M123.1 114.4V153.6" stroke="#d03b3b"/><rect x="120.8" y="121.0" width="4.6" height="32.1" fill="#d03b3b"/>
-<path d="M129.8 103.6V125.9" stroke="#2a78d6"/><rect x="127.5" y="110.3" width="4.6" height="14.6" fill="#2a78d6"/>
-<path d="M136.4 119.1V132.6" stroke="#2a78d6"/><rect x="134.1" y="127.9" width="4.6" height="1.2" fill="#2a78d6"/>
-<path d="M143.0 112.9V126.2" stroke="#d03b3b"/><rect x="140.7" y="114.6" width="4.6" height="6.8" fill="#d03b3b"/>
-<path d="M149.7 109.7V119.0" stroke="#d03b3b"/><rect x="147.4" y="115.9" width="4.6" height="1.0" fill="#d03b3b"/>
-<path d="M156.3 111.6V126.8" stroke="#2a78d6"/><rect x="154.0" y="111.6" width="4.6" height="11.9" fill="#2a78d6"/>
-<path d="M163.0 112.0V120.5" stroke="#2a78d6"/><rect x="160.6" y="112.2" width="4.6" height="5.1" fill="#2a78d6"/>
-<path d="M169.6 96.7V112.9" stroke="#d03b3b"/><rect x="167.3" y="102.0" width="4.6" height="10.9" fill="#d03b3b"/>
-<path d="M176.2 98.7V108.9" stroke="#2a78d6"/><rect x="173.9" y="99.7" width="4.6" height="6.3" fill="#2a78d6"/>
-<path d="M182.9 104.6V118.4" stroke="#2a78d6"/><rect x="180.5" y="104.6" width="4.6" height="13.8" fill="#2a78d6"/>
-<path d="M189.5 127.8V135.5" stroke="#2a78d6"/><rect x="187.2" y="132.0" width="4.6" height="2.5" fill="#2a78d6"/>
-<path d="M196.1 118.7V132.0" stroke="#2a78d6"/><rect x="193.8" y="127.0" width="4.6" height="2.7" fill="#2a78d6"/>
-<path d="M202.8 132.1V150.6" stroke="#2a78d6"/><rect x="200.5" y="134.9" width="4.6" height="15.0" fill="#2a78d6"/>
-<path d="M209.4 132.9V144.2" stroke="#d03b3b"/><rect x="207.1" y="139.8" width="4.6" height="2.6" fill="#d03b3b"/>
-<path d="M216.0 141.1V150.8" stroke="#2a78d6"/><rect x="213.7" y="143.2" width="4.6" height="3.2" fill="#2a78d6"/>
-<path d="M222.7 136.3V146.9" stroke="#d03b3b"/><rect x="220.4" y="139.0" width="4.6" height="1.0" fill="#d03b3b"/>
-<path d="M229.3 134.9V145.0" stroke="#d03b3b"/><rect x="227.0" y="139.4" width="4.6" height="2.7" fill="#d03b3b"/>
-<path d="M236.0 119.5V135.1" stroke="#d03b3b"/><rect x="233.6" y="122.7" width="4.6" height="6.3" fill="#d03b3b"/>
-<path d="M242.6 110.4V131.8" stroke="#2a78d6"/><rect x="240.3" y="121.4" width="4.6" height="7.1" fill="#2a78d6"/>
-<path d="M249.2 132.8V142.7" stroke="#2a78d6"/><rect x="246.9" y="132.8" width="4.6" height="3.5" fill="#2a78d6"/>
-<path d="M255.9 143.1V159.0" stroke="#2a78d6"/><rect x="253.5" y="151.6" width="4.6" height="1.2" fill="#2a78d6"/>
-<text x="255.9" y="408" text-anchor="middle" fill="#666">9월</text>
-<path d="M262.5 137.8V152.2" stroke="#d03b3b"/><rect x="260.2" y="142.2" width="4.6" height="9.7" fill="#d03b3b"/>
-<path d="M269.1 114.8V136.1" stroke="#d03b3b"/><rect x="266.8" y="117.6" width="4.6" height="18.5" fill="#d03b3b"/>
-<path d="M275.8 116.8V130.2" stroke="#2a78d6"/><rect x="273.5" y="116.8" width="4.6" height="9.6" fill="#2a78d6"/>
-<path d="M282.4 126.7V142.1" stroke="#2a78d6"/><rect x="280.1" y="126.7" width="4.6" height="13.4" fill="#2a78d6"/>
-<path d="M289.0 144.0V155.1" stroke="#2a78d6"/><rect x="286.7" y="144.0" width="4.6" height="7.4" fill="#2a78d6"/>
-<path d="M295.7 158.5V168.4" stroke="#2a78d6"/><rect x="293.4" y="164.0" width="4.6" height="1.0" fill="#2a78d6"/>
-<path d="M302.3 139.0V151.2" stroke="#d03b3b"/><rect x="300.0" y="145.1" width="4.6" height="6.1" fill="#d03b3b"/>
-<path d="M309.0 147.8V164.7" stroke="#d03b3b"/><rect x="306.6" y="156.3" width="4.6" height="2.6" fill="#d03b3b"/>
-<path d="M315.6 157.2V170.7" stroke="#2a78d6"/><rect x="313.3" y="158.7" width="4.6" height="8.1" fill="#2a78d6"/>
-<path d="M322.2 154.3V190.4" stroke="#2a78d6"/><rect x="319.9" y="162.0" width="4.6" height="15.0" fill="#2a78d6"/>
-<path d="M328.9 148.2V158.8" stroke="#d03b3b"/><rect x="326.5" y="150.9" width="4.6" height="1.9" fill="#d03b3b"/>
-<path d="M335.5 145.1V159.2" stroke="#2a78d6"/><rect x="333.2" y="145.1" width="4.6" height="2.0" fill="#2a78d6"/>
-<path d="M342.1 108.0V134.7" stroke="#d03b3b"/><rect x="339.8" y="112.4" width="4.6" height="21.8" fill="#d03b3b"/>
-<path d="M348.8 107.1V115.0" stroke="#2a78d6"/><rect x="346.5" y="110.6" width="4.6" height="1.9" fill="#2a78d6"/>
-<path d="M355.4 113.3V133.6" stroke="#2a78d6"/><rect x="353.1" y="113.3" width="4.6" height="17.0" fill="#2a78d6"/>
-<path d="M362.0 126.3V143.4" stroke="#d03b3b"/><rect x="359.7" y="130.8" width="4.6" height="11.3" fill="#d03b3b"/>
-<path d="M368.7 116.3V134.2" stroke="#d03b3b"/><rect x="366.4" y="118.9" width="4.6" height="10.2" fill="#d03b3b"/>
-<path d="M375.3 124.7V142.2" stroke="#2a78d6"/><rect x="373.0" y="125.5" width="4.6" height="11.5" fill="#2a78d6"/>
-<path d="M382.0 132.2V146.2" stroke="#2a78d6"/><rect x="379.6" y="132.2" width="4.6" height="8.7" fill="#2a78d6"/>
-<path d="M388.6 125.1V146.8" stroke="#2a78d6"/><rect x="386.3" y="135.4" width="4.6" height="11.4" fill="#2a78d6"/>
-<path d="M395.2 136.7V157.3" stroke="#2a78d6"/><rect x="392.9" y="142.2" width="4.6" height="1.0" fill="#2a78d6"/>
-<text x="395.2" y="408" text-anchor="middle" fill="#666">10월</text>
-<path d="M401.9 115.5V131.9" stroke="#2a78d6"/><rect x="399.5" y="124.1" width="4.6" height="1.1" fill="#2a78d6"/>
-<path d="M408.5 103.4V123.7" stroke="#d03b3b"/><rect x="406.2" y="109.6" width="4.6" height="13.1" fill="#d03b3b"/>
-<path d="M415.1 88.2V99.9" stroke="#d03b3b"/><rect x="412.8" y="96.0" width="4.6" height="3.9" fill="#d03b3b"/>
-<path d="M421.8 99.6V112.8" stroke="#d03b3b"/><rect x="419.5" y="101.2" width="4.6" height="2.7" fill="#d03b3b"/>
-<path d="M428.4 102.4V122.6" stroke="#2a78d6"/><rect x="426.1" y="108.3" width="4.6" height="4.0" fill="#2a78d6"/>
-<path d="M435.0 95.5V108.0" stroke="#d03b3b"/><rect x="432.7" y="98.2" width="4.6" height="7.6" fill="#d03b3b"/>
-<path d="M441.7 95.2V102.7" stroke="#2a78d6"/><rect x="439.4" y="97.8" width="4.6" height="1.8" fill="#2a78d6"/>
-<path d="M448.3 97.4V105.9" stroke="#d03b3b"/><rect x="446.0" y="100.1" width="4.6" height="3.1" fill="#d03b3b"/>
-<path d="M455.0 105.0V134.1" stroke="#2a78d6"/><rect x="452.6" y="109.6" width="4.6" height="16.8" fill="#2a78d6"/>
-<path d="M461.6 115.6V141.3" stroke="#d03b3b"/><rect x="459.3" y="118.7" width="4.6" height="17.2" fill="#d03b3b"/>
-<path d="M468.2 114.8V152.8" stroke="#2a78d6"/><rect x="465.9" y="118.3" width="4.6" height="26.1" fill="#2a78d6"/>
-<path d="M474.9 122.6V136.7" stroke="#2a78d6"/><rect x="472.5" y="131.2" width="4.6" height="3.7" fill="#2a78d6"/>
-<path d="M481.5 117.4V141.8" stroke="#d03b3b"/><rect x="479.2" y="128.2" width="4.6" height="10.2" fill="#d03b3b"/>
-<path d="M488.1 110.7V129.2" stroke="#d03b3b"/><rect x="485.8" y="114.7" width="4.6" height="6.3" fill="#d03b3b"/>
-<path d="M494.8 131.2V151.1" stroke="#2a78d6"/><rect x="492.5" y="133.7" width="4.6" height="9.5" fill="#2a78d6"/>
-<path d="M501.4 144.1V158.7" stroke="#2a78d6"/><rect x="499.1" y="151.1" width="4.6" height="4.1" fill="#2a78d6"/>
-<path d="M508.0 131.4V150.4" stroke="#d03b3b"/><rect x="505.7" y="139.1" width="4.6" height="11.2" fill="#d03b3b"/>
-<path d="M514.7 121.1V139.0" stroke="#d03b3b"/><rect x="512.4" y="125.2" width="4.6" height="7.0" fill="#d03b3b"/>
-<path d="M521.3 114.3V126.5" stroke="#d03b3b"/><rect x="519.0" y="118.7" width="4.6" height="2.6" fill="#d03b3b"/>
-<path d="M528.0 122.3V134.8" stroke="#d03b3b"/><rect x="525.6" y="125.9" width="4.6" height="6.3" fill="#d03b3b"/>
-<path d="M534.6 151.0V184.4" stroke="#2a78d6"/><rect x="532.3" y="153.0" width="4.6" height="15.5" fill="#2a78d6"/>
-<path d="M541.2 143.5V180.8" stroke="#2a78d6"/><rect x="538.9" y="159.1" width="4.6" height="21.1" fill="#2a78d6"/>
-<text x="541.2" y="408" text-anchor="middle" fill="#666">11월</text>
-<path d="M547.9 164.0V179.0" stroke="#d03b3b"/><rect x="545.5" y="171.8" width="4.6" height="4.9" fill="#d03b3b"/>
-<path d="M554.5 127.3V151.5" stroke="#d03b3b"/><rect x="552.2" y="135.5" width="4.6" height="16.0" fill="#d03b3b"/>
-<path d="M561.1 137.7V238.1" stroke="#2a78d6"/><rect x="558.8" y="138.5" width="4.6" height="98.6" fill="#2a78d6"/>
-<path d="M567.8 209.7V232.3" stroke="#2a78d6"/><rect x="565.5" y="229.8" width="4.6" height="1.0" fill="#2a78d6"/>
-<path d="M574.4 169.3V216.3" stroke="#d03b3b"/><rect x="572.1" y="177.6" width="4.6" height="38.7" fill="#d03b3b"/>
-<path d="M581.0 179.4V201.7" stroke="#d03b3b"/><rect x="578.7" y="186.4" width="4.6" height="2.4" fill="#d03b3b"/>
-<path d="M587.7 148.1V170.9" stroke="#d03b3b"/><rect x="585.4" y="156.5" width="4.6" height="9.9" fill="#d03b3b"/>
-<path d="M594.3 146.4V177.3" stroke="#d03b3b"/><rect x="592.0" y="164.7" width="4.6" height="12.6" fill="#d03b3b"/>
-<path d="M601.0 155.8V192.9" stroke="#2a78d6"/><rect x="598.6" y="157.3" width="4.6" height="16.7" fill="#2a78d6"/>
-<path d="M607.6 188.0V223.0" stroke="#2a78d6"/><rect x="605.3" y="188.5" width="4.6" height="29.5" fill="#2a78d6"/>
-<path d="M614.2 218.4V256.9" stroke="#2a78d6"/><rect x="611.9" y="219.7" width="4.6" height="21.4" fill="#2a78d6"/>
-<path d="M620.9 232.9V257.7" stroke="#2a78d6"/><rect x="618.5" y="236.5" width="4.6" height="9.7" fill="#2a78d6"/>
-<path d="M627.5 218.3V291.7" stroke="#2a78d6"/><rect x="625.2" y="226.3" width="4.6" height="64.7" fill="#2a78d6"/>
-<path d="M634.1 284.1V380.0" stroke="#2a78d6"/><rect x="631.8" y="298.8" width="4.6" height="72.8" fill="#2a78d6"/>
-<path d="M640.8 254.7V298.1" stroke="#d03b3b"/><rect x="638.5" y="272.5" width="4.6" height="3.0" fill="#d03b3b"/>
-<path d="M647.4 276.5V302.3" stroke="#d03b3b"/><rect x="645.1" y="283.4" width="4.6" height="8.7" fill="#d03b3b"/>
-<path d="M654.0 283.9V353.5" stroke="#d03b3b"/><rect x="651.7" y="289.0" width="4.6" height="37.1" fill="#d03b3b"/>
-<path d="M660.7 252.2V280.3" stroke="#d03b3b"/><rect x="658.4" y="254.2" width="4.6" height="10.6" fill="#d03b3b"/>
-<path d="M667.3 231.3V251.9" stroke="#d03b3b"/><rect x="665.0" y="239.8" width="4.6" height="5.0" fill="#d03b3b"/>
-<path d="M674.0 217.8V238.2" stroke="#d03b3b"/><rect x="671.6" y="221.8" width="4.6" height="10.8" fill="#d03b3b"/>
-<text x="674.0" y="408" text-anchor="middle" fill="#666">12월</text>
-<path d="M680.6 214.8V228.6" stroke="#d03b3b"/><rect x="678.3" y="222.7" width="4.6" height="3.2" fill="#d03b3b"/>
-<path d="M687.2 216.5V239.6" stroke="#d03b3b"/><rect x="684.9" y="221.3" width="4.6" height="14.9" fill="#d03b3b"/>
-<path d="M693.9 231.5V262.7" stroke="#2a78d6"/><rect x="691.5" y="237.7" width="4.6" height="16.6" fill="#2a78d6"/>
-<path d="M700.5 263.8V283.5" stroke="#2a78d6"/><rect x="698.2" y="265.8" width="4.6" height="11.1" fill="#2a78d6"/>
-<path d="M707.1 262.5V282.3" stroke="#d03b3b"/><rect x="704.8" y="266.4" width="4.6" height="6.6" fill="#d03b3b"/>
-<path d="M713.8 257.2V296.7" stroke="#d03b3b"/><rect x="711.5" y="266.1" width="4.6" height="5.7" fill="#d03b3b"/>
-<path d="M720.4 263.7V332.7" stroke="#2a78d6"/><rect x="718.1" y="281.9" width="4.6" height="48.4" fill="#2a78d6"/>
-<path d="M727.0 306.6V335.6" stroke="#d03b3b"/><rect x="724.7" y="324.3" width="4.6" height="9.2" fill="#d03b3b"/>
-<path d="M733.7 306.0V349.4" stroke="#2a78d6"/><rect x="731.4" y="319.7" width="4.6" height="29.4" fill="#2a78d6"/>
-<path d="M740.3 336.8V376.8" stroke="#2a78d6"/><rect x="738.0" y="338.6" width="4.6" height="38.1" fill="#2a78d6"/>
-<path d="M747.0 346.3V379.0" stroke="#d03b3b"/><rect x="744.6" y="352.3" width="4.6" height="13.5" fill="#d03b3b"/>
-<path d="M753.6 284.2V327.6" stroke="#d03b3b"/><rect x="751.3" y="284.8" width="4.6" height="42.8" fill="#d03b3b"/>
-<path d="M760.2 248.2V289.5" stroke="#d03b3b"/><rect x="757.9" y="253.0" width="4.6" height="31.0" fill="#d03b3b"/>
-<path d="M766.9 233.2V248.4" stroke="#d03b3b"/><rect x="764.5" y="238.5" width="4.6" height="1.2" fill="#d03b3b"/>
-<path d="M773.5 246.6V260.3" stroke="#d03b3b"/><rect x="771.2" y="247.9" width="4.6" height="1.3" fill="#d03b3b"/>
-<path d="M780.1 229.0V252.8" stroke="#d03b3b"/><rect x="777.8" y="229.6" width="4.6" height="18.7" fill="#d03b3b"/>
-<path d="M786.8 212.0V224.9" stroke="#d03b3b"/><rect x="784.5" y="213.7" width="4.6" height="10.5" fill="#d03b3b"/>
-<path d="M793.4 216.2V229.4" stroke="#d03b3b"/><rect x="791.1" y="217.3" width="4.6" height="7.3" fill="#d03b3b"/>
-<path d="M800.0 217.6V230.1" stroke="#2a78d6"/><rect x="797.7" y="221.0" width="4.6" height="4.1" fill="#2a78d6"/>
-<path d="M806.7 222.5V253.2" stroke="#2a78d6"/><rect x="804.4" y="223.9" width="4.6" height="20.0" fill="#2a78d6"/>
-<line x1="83.3" y1="203.6" x2="806.7" y2="243.9" stroke="#a04a00" stroke-width="2" stroke-linecap="round"/>
-<line x1="415.1" y1="88.2" x2="634.1" y2="380.0" stroke="#6e0f0f" stroke-width="2" stroke-linecap="round"/>
-<line x1="249.2" y1="40.0" x2="720.4" y2="367.0" stroke="#e600d6" stroke-width="3" stroke-linecap="round"/>
-<text x="816" y="247.9" fill="#191919" font-weight="600">7,331.44</text></svg>
+<line x1="80" x2="810" y1="295.0" y2="295.0" stroke="#ececea"/><text x="74" y="299.0" text-anchor="end" fill="#666">7,152.62</text>
+<line x1="80" x2="810" y1="210.0" y2="210.0" stroke="#ececea"/><text x="74" y="214.0" text-anchor="end" fill="#666">7,422.57</text>
+<line x1="80" x2="810" y1="125.0" y2="125.0" stroke="#ececea"/><text x="74" y="129.0" text-anchor="end" fill="#666">7,692.53</text>
+<line x1="80" x2="810" y1="40.0" y2="40.0" stroke="#ececea"/><text x="74" y="44.0" text-anchor="end" fill="#666">7,962.49</text>
+<path d="M83.3 200.7V222.5" stroke="#d03b3b"/><rect x="81.0" y="208.0" width="4.6" height="10.5" fill="#d03b3b"/>
+<path d="M90.0 201.1V244.2" stroke="#2a78d6"/><rect x="87.6" y="211.4" width="4.6" height="32.1" fill="#2a78d6"/>
+<path d="M96.6 201.8V226.2" stroke="#d03b3b"/><rect x="94.3" y="205.3" width="4.6" height="14.9" fill="#d03b3b"/>
+<path d="M103.2 181.8V217.2" stroke="#d03b3b"/><rect x="100.9" y="188.9" width="4.6" height="8.7" fill="#d03b3b"/>
+<path d="M109.9 151.0V184.1" stroke="#d03b3b"/><rect x="107.5" y="154.0" width="4.6" height="30.1" fill="#d03b3b"/>
+<text x="109.9" y="408" text-anchor="middle" fill="#666">8월</text>
+<path d="M116.5 104.3V145.0" stroke="#d03b3b"/><rect x="114.2" y="111.1" width="4.6" height="33.3" fill="#d03b3b"/>
+<path d="M123.1 93.2V116.3" stroke="#2a78d6"/><rect x="120.8" y="100.1" width="4.6" height="15.1" fill="#2a78d6"/>
+<path d="M129.8 109.2V123.2" stroke="#2a78d6"/><rect x="127.5" y="118.3" width="4.6" height="1.2" fill="#2a78d6"/>
+<path d="M136.4 102.8V116.6" stroke="#d03b3b"/><rect x="134.1" y="104.5" width="4.6" height="7.1" fill="#d03b3b"/>
+<path d="M143.0 99.4V109.1" stroke="#d03b3b"/><rect x="140.7" y="105.9" width="4.6" height="1.0" fill="#d03b3b"/>
+<path d="M149.7 101.4V117.2" stroke="#2a78d6"/><rect x="147.4" y="101.4" width="4.6" height="12.4" fill="#2a78d6"/>
+<path d="M156.3 101.9V110.7" stroke="#2a78d6"/><rect x="154.0" y="102.0" width="4.6" height="5.3" fill="#2a78d6"/>
+<path d="M163.0 85.9V102.8" stroke="#d03b3b"/><rect x="160.6" y="91.5" width="4.6" height="11.3" fill="#d03b3b"/>
+<path d="M169.6 88.0V98.6" stroke="#2a78d6"/><rect x="167.3" y="89.1" width="4.6" height="6.6" fill="#2a78d6"/>
+<path d="M176.2 94.1V108.5" stroke="#2a78d6"/><rect x="173.9" y="94.1" width="4.6" height="14.4" fill="#2a78d6"/>
+<path d="M182.9 118.3V126.2" stroke="#2a78d6"/><rect x="180.5" y="122.6" width="4.6" height="2.6" fill="#2a78d6"/>
+<path d="M189.5 108.8V122.6" stroke="#2a78d6"/><rect x="187.2" y="117.4" width="4.6" height="2.8" fill="#2a78d6"/>
+<path d="M196.1 122.7V141.9" stroke="#2a78d6"/><rect x="193.8" y="125.6" width="4.6" height="15.5" fill="#2a78d6"/>
+<path d="M202.8 123.6V135.2" stroke="#d03b3b"/><rect x="200.5" y="130.7" width="4.6" height="2.7" fill="#d03b3b"/>
+<path d="M209.4 132.0V142.1" stroke="#2a78d6"/><rect x="207.1" y="134.2" width="4.6" height="3.3" fill="#2a78d6"/>
+<path d="M216.0 127.0V138.1" stroke="#d03b3b"/><rect x="213.7" y="129.8" width="4.6" height="1.0" fill="#d03b3b"/>
+<path d="M222.7 125.6V136.1" stroke="#d03b3b"/><rect x="220.4" y="130.3" width="4.6" height="2.8" fill="#d03b3b"/>
+<path d="M229.3 109.7V125.8" stroke="#d03b3b"/><rect x="227.0" y="112.9" width="4.6" height="6.5" fill="#d03b3b"/>
+<path d="M236.0 100.1V122.4" stroke="#2a78d6"/><rect x="233.6" y="111.6" width="4.6" height="7.4" fill="#2a78d6"/>
+<path d="M242.6 123.4V133.6" stroke="#2a78d6"/><rect x="240.3" y="123.4" width="4.6" height="3.6" fill="#2a78d6"/>
+<path d="M249.2 134.1V150.6" stroke="#2a78d6"/><rect x="246.9" y="143.0" width="4.6" height="1.3" fill="#2a78d6"/>
+<text x="249.2" y="408" text-anchor="middle" fill="#666">9월</text>
+<path d="M255.9 128.6V143.5" stroke="#d03b3b"/><rect x="253.5" y="133.2" width="4.6" height="10.1" fill="#d03b3b"/>
+<path d="M262.5 104.8V126.8" stroke="#d03b3b"/><rect x="260.2" y="107.6" width="4.6" height="19.2" fill="#d03b3b"/>
+<path d="M269.1 106.8V120.7" stroke="#2a78d6"/><rect x="266.8" y="106.8" width="4.6" height="9.9" fill="#2a78d6"/>
+<path d="M275.8 117.0V133.0" stroke="#2a78d6"/><rect x="273.5" y="117.0" width="4.6" height="13.9" fill="#2a78d6"/>
+<path d="M282.4 135.0V146.5" stroke="#2a78d6"/><rect x="280.1" y="135.0" width="4.6" height="7.7" fill="#2a78d6"/>
+<path d="M289.0 150.1V160.4" stroke="#2a78d6"/><rect x="286.7" y="155.8" width="4.6" height="1.0" fill="#2a78d6"/>
+<path d="M295.7 129.9V142.6" stroke="#d03b3b"/><rect x="293.4" y="136.2" width="4.6" height="6.4" fill="#d03b3b"/>
+<path d="M302.3 139.0V156.6" stroke="#d03b3b"/><rect x="300.0" y="147.8" width="4.6" height="2.7" fill="#d03b3b"/>
+<path d="M309.0 148.7V162.7" stroke="#2a78d6"/><rect x="306.6" y="150.3" width="4.6" height="8.4" fill="#2a78d6"/>
+<path d="M315.6 145.7V183.2" stroke="#2a78d6"/><rect x="313.3" y="153.7" width="4.6" height="15.6" fill="#2a78d6"/>
+<path d="M322.2 139.4V150.4" stroke="#d03b3b"/><rect x="319.9" y="142.2" width="4.6" height="2.0" fill="#d03b3b"/>
+<path d="M328.9 136.1V150.8" stroke="#2a78d6"/><rect x="326.5" y="136.1" width="4.6" height="2.1" fill="#2a78d6"/>
+<path d="M335.5 97.7V125.4" stroke="#d03b3b"/><rect x="333.2" y="102.3" width="4.6" height="22.6" fill="#d03b3b"/>
+<path d="M342.1 96.8V104.9" stroke="#2a78d6"/><rect x="339.8" y="100.4" width="4.6" height="1.9" fill="#2a78d6"/>
+<path d="M348.8 103.1V124.3" stroke="#2a78d6"/><rect x="346.5" y="103.1" width="4.6" height="17.6" fill="#2a78d6"/>
+<path d="M355.4 116.7V134.4" stroke="#d03b3b"/><rect x="353.1" y="121.3" width="4.6" height="11.7" fill="#d03b3b"/>
+<path d="M362.0 106.3V124.8" stroke="#d03b3b"/><rect x="359.7" y="109.0" width="4.6" height="10.6" fill="#d03b3b"/>
+<path d="M368.7 115.0V133.2" stroke="#2a78d6"/><rect x="366.4" y="115.8" width="4.6" height="12.0" fill="#2a78d6"/>
+<path d="M375.3 122.8V137.3" stroke="#2a78d6"/><rect x="373.0" y="122.8" width="4.6" height="9.1" fill="#2a78d6"/>
+<path d="M382.0 115.4V137.9" stroke="#2a78d6"/><rect x="379.6" y="126.1" width="4.6" height="11.8" fill="#2a78d6"/>
+<path d="M388.6 127.4V148.9" stroke="#2a78d6"/><rect x="386.3" y="133.2" width="4.6" height="1.0" fill="#2a78d6"/>
+<text x="388.6" y="408" text-anchor="middle" fill="#666">10월</text>
+<path d="M395.2 105.4V122.5" stroke="#2a78d6"/><rect x="392.9" y="114.4" width="4.6" height="1.1" fill="#2a78d6"/>
+<path d="M401.9 92.9V114.0" stroke="#d03b3b"/><rect x="399.5" y="99.4" width="4.6" height="13.6" fill="#d03b3b"/>
+<path d="M408.5 77.1V89.3" stroke="#d03b3b"/><rect x="406.2" y="85.2" width="4.6" height="4.1" fill="#d03b3b"/>
+<path d="M415.1 89.0V102.7" stroke="#d03b3b"/><rect x="412.8" y="90.6" width="4.6" height="2.8" fill="#d03b3b"/>
+<path d="M421.8 91.9V112.8" stroke="#2a78d6"/><rect x="419.5" y="97.9" width="4.6" height="4.1" fill="#2a78d6"/>
+<path d="M428.4 84.7V97.7" stroke="#d03b3b"/><rect x="426.1" y="87.5" width="4.6" height="7.9" fill="#d03b3b"/>
+<path d="M435.0 84.3V92.1" stroke="#2a78d6"/><rect x="432.7" y="87.1" width="4.6" height="1.8" fill="#2a78d6"/>
+<path d="M441.7 86.7V95.5" stroke="#d03b3b"/><rect x="439.4" y="89.4" width="4.6" height="3.2" fill="#d03b3b"/>
+<path d="M448.3 94.6V124.8" stroke="#2a78d6"/><rect x="446.0" y="99.3" width="4.6" height="17.4" fill="#2a78d6"/>
+<path d="M455.0 105.6V132.2" stroke="#d03b3b"/><rect x="452.6" y="108.8" width="4.6" height="17.9" fill="#d03b3b"/>
+<path d="M461.6 104.8V144.1" stroke="#2a78d6"/><rect x="459.3" y="108.4" width="4.6" height="27.0" fill="#2a78d6"/>
+<path d="M468.2 112.8V127.4" stroke="#2a78d6"/><rect x="465.9" y="121.8" width="4.6" height="3.8" fill="#2a78d6"/>
+<path d="M474.9 107.4V132.7" stroke="#d03b3b"/><rect x="472.5" y="118.7" width="4.6" height="10.6" fill="#d03b3b"/>
+<path d="M481.5 100.5V119.7" stroke="#d03b3b"/><rect x="479.2" y="104.6" width="4.6" height="6.5" fill="#d03b3b"/>
+<path d="M488.1 121.7V142.4" stroke="#2a78d6"/><rect x="485.8" y="124.3" width="4.6" height="9.8" fill="#2a78d6"/>
+<path d="M494.8 135.2V150.3" stroke="#2a78d6"/><rect x="492.5" y="142.4" width="4.6" height="4.3" fill="#2a78d6"/>
+<path d="M501.4 122.0V141.6" stroke="#d03b3b"/><rect x="499.1" y="130.0" width="4.6" height="11.7" fill="#d03b3b"/>
+<path d="M508.0 111.2V129.8" stroke="#d03b3b"/><rect x="505.7" y="115.5" width="4.6" height="7.3" fill="#d03b3b"/>
+<path d="M514.7 104.3V116.9" stroke="#d03b3b"/><rect x="512.4" y="108.8" width="4.6" height="2.7" fill="#d03b3b"/>
+<path d="M521.3 112.5V125.5" stroke="#d03b3b"/><rect x="519.0" y="116.2" width="4.6" height="6.5" fill="#d03b3b"/>
+<path d="M528.0 142.3V176.9" stroke="#2a78d6"/><rect x="525.6" y="144.4" width="4.6" height="16.1" fill="#2a78d6"/>
+<path d="M534.6 134.5V173.2" stroke="#2a78d6"/><rect x="532.3" y="150.7" width="4.6" height="21.9" fill="#2a78d6"/>
+<text x="534.6" y="408" text-anchor="middle" fill="#666">11월</text>
+<path d="M541.2 155.8V171.3" stroke="#d03b3b"/><rect x="538.9" y="163.9" width="4.6" height="5.0" fill="#d03b3b"/>
+<path d="M547.9 117.7V142.9" stroke="#d03b3b"/><rect x="545.5" y="126.2" width="4.6" height="16.6" fill="#d03b3b"/>
+<path d="M554.5 128.5V232.7" stroke="#2a78d6"/><rect x="552.2" y="129.3" width="4.6" height="102.3" fill="#2a78d6"/>
+<path d="M561.1 203.2V226.7" stroke="#2a78d6"/><rect x="558.8" y="224.1" width="4.6" height="1.0" fill="#2a78d6"/>
+<path d="M567.8 161.3V210.1" stroke="#d03b3b"/><rect x="565.5" y="169.9" width="4.6" height="40.2" fill="#d03b3b"/>
+<path d="M574.4 171.8V194.9" stroke="#d03b3b"/><rect x="572.1" y="179.0" width="4.6" height="2.5" fill="#d03b3b"/>
+<path d="M581.0 139.3V163.0" stroke="#d03b3b"/><rect x="578.7" y="148.0" width="4.6" height="10.3" fill="#d03b3b"/>
+<path d="M587.7 137.5V169.6" stroke="#d03b3b"/><rect x="585.4" y="156.5" width="4.6" height="13.1" fill="#d03b3b"/>
+<path d="M594.3 147.3V185.8" stroke="#2a78d6"/><rect x="592.0" y="148.8" width="4.6" height="17.4" fill="#2a78d6"/>
+<path d="M601.0 180.7V217.1" stroke="#2a78d6"/><rect x="598.6" y="181.2" width="4.6" height="30.7" fill="#2a78d6"/>
+<path d="M607.6 212.3V252.3" stroke="#2a78d6"/><rect x="605.3" y="213.6" width="4.6" height="22.2" fill="#2a78d6"/>
+<path d="M614.2 227.3V253.1" stroke="#2a78d6"/><rect x="611.9" y="231.1" width="4.6" height="10.1" fill="#2a78d6"/>
+<path d="M620.9 212.2V288.4" stroke="#2a78d6"/><rect x="618.5" y="220.5" width="4.6" height="67.2" fill="#2a78d6"/>
+<path d="M627.5 280.5V380.0" stroke="#2a78d6"/><rect x="625.2" y="295.7" width="4.6" height="75.6" fill="#2a78d6"/>
+<path d="M634.1 250.0V295.0" stroke="#d03b3b"/><rect x="631.8" y="268.4" width="4.6" height="3.1" fill="#d03b3b"/>
+<path d="M640.8 272.5V299.3" stroke="#d03b3b"/><rect x="638.5" y="279.7" width="4.6" height="9.1" fill="#d03b3b"/>
+<path d="M647.4 280.3V352.5" stroke="#d03b3b"/><rect x="645.1" y="285.5" width="4.6" height="38.6" fill="#d03b3b"/>
+<path d="M654.0 247.3V276.5" stroke="#d03b3b"/><rect x="651.7" y="249.4" width="4.6" height="11.0" fill="#d03b3b"/>
+<path d="M660.7 225.7V247.0" stroke="#d03b3b"/><rect x="658.4" y="234.5" width="4.6" height="5.2" fill="#d03b3b"/>
+<path d="M667.3 211.6V232.8" stroke="#d03b3b"/><rect x="665.0" y="215.8" width="4.6" height="11.3" fill="#d03b3b"/>
+<text x="667.3" y="408" text-anchor="middle" fill="#666">12월</text>
+<path d="M674.0 208.5V222.9" stroke="#d03b3b"/><rect x="671.6" y="216.7" width="4.6" height="3.3" fill="#d03b3b"/>
+<path d="M680.6 210.2V234.3" stroke="#d03b3b"/><rect x="678.3" y="215.2" width="4.6" height="15.5" fill="#d03b3b"/>
+<path d="M687.2 225.9V258.3" stroke="#2a78d6"/><rect x="684.9" y="232.3" width="4.6" height="17.2" fill="#2a78d6"/>
+<path d="M693.9 259.4V279.9" stroke="#2a78d6"/><rect x="691.5" y="261.5" width="4.6" height="11.5" fill="#2a78d6"/>
+<path d="M700.5 258.0V278.5" stroke="#d03b3b"/><rect x="698.2" y="262.1" width="4.6" height="6.9" fill="#d03b3b"/>
+<path d="M707.1 252.5V293.5" stroke="#d03b3b"/><rect x="704.8" y="261.8" width="4.6" height="5.9" fill="#d03b3b"/>
+<path d="M713.8 259.3V330.9" stroke="#2a78d6"/><rect x="711.5" y="278.2" width="4.6" height="50.2" fill="#2a78d6"/>
+<path d="M720.4 303.8V333.9" stroke="#d03b3b"/><rect x="718.1" y="322.2" width="4.6" height="9.6" fill="#d03b3b"/>
+<path d="M727.0 303.2V348.2" stroke="#2a78d6"/><rect x="724.7" y="317.4" width="4.6" height="30.5" fill="#2a78d6"/>
+<path d="M733.7 335.1V376.6" stroke="#2a78d6"/><rect x="731.4" y="337.0" width="4.6" height="39.6" fill="#2a78d6"/>
+<path d="M740.3 345.0V379.0" stroke="#d03b3b"/><rect x="738.0" y="351.2" width="4.6" height="14.0" fill="#d03b3b"/>
+<path d="M747.0 280.6V325.6" stroke="#d03b3b"/><rect x="744.6" y="281.2" width="4.6" height="44.4" fill="#d03b3b"/>
+<path d="M753.6 243.2V286.0" stroke="#d03b3b"/><rect x="751.3" y="248.2" width="4.6" height="32.1" fill="#d03b3b"/>
+<path d="M760.2 227.6V243.4" stroke="#d03b3b"/><rect x="757.9" y="233.1" width="4.6" height="1.2" fill="#d03b3b"/>
+<path d="M766.9 241.5V255.7" stroke="#d03b3b"/><rect x="764.5" y="242.9" width="4.6" height="1.4" fill="#d03b3b"/>
+<path d="M773.5 223.3V248.0" stroke="#d03b3b"/><rect x="771.2" y="223.9" width="4.6" height="19.4" fill="#d03b3b"/>
+<path d="M780.1 205.6V219.0" stroke="#d03b3b"/><rect x="777.8" y="207.4" width="4.6" height="10.9" fill="#d03b3b"/>
+<path d="M786.8 210.0V223.7" stroke="#d03b3b"/><rect x="784.5" y="211.1" width="4.6" height="7.5" fill="#d03b3b"/>
+<path d="M793.4 211.4V224.4" stroke="#2a78d6"/><rect x="791.1" y="215.0" width="4.6" height="4.2" fill="#2a78d6"/>
+<path d="M800.0 216.6V248.4" stroke="#2a78d6"/><rect x="797.7" y="218.0" width="4.6" height="20.7" fill="#2a78d6"/>
+<path d="M806.7 241.5V274.4" stroke="#2a78d6"/><rect x="804.4" y="244.1" width="4.6" height="15.4" fill="#2a78d6"/>
+<line x1="83.3" y1="218.5" x2="806.7" y2="259.4" stroke="#a04a00" stroke-width="2" stroke-linecap="round"/>
+<line x1="408.5" y1="77.1" x2="627.5" y2="380.0" stroke="#6e0f0f" stroke-width="2" stroke-linecap="round"/>
+<line x1="245.9" y1="40.0" x2="717.1" y2="379.1" stroke="#e600d6" stroke-width="3" stroke-linecap="round"/>
+<text x="816" y="263.4" fill="#191919" font-weight="600">7,265.61</text></svg>
